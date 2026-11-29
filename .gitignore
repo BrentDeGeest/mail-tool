@@ -1,0 +1,13 @@
+# sign-in token and local config: never share or commit
+.token-cache.json
+config.json
+# mailbox data (subjects, senders)
+data/
+__pycache__/
+# personal rule files and notes (contain real senders from my own mailbox)
+rules/*
+!rules/example_rules.py
+CODEX-NOTES.md
+SETUP.md
+open-phone-access.ps1
+.claude/

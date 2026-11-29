@@ -1,0 +1,5 @@
+{
+  "client_id": "14d82eec-204b-4c2f-b7e8-296a70dab67e",
+  "client_note": "Microsoft Graph Command Line Tools: Microsoft's own public sign-in app for scripts. No app registration needed.",
+  "authority": "consumers"
+}
