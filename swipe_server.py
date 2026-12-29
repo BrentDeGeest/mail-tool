@@ -22,6 +22,8 @@ from urllib.parse import urlparse, parse_qs
 
 ROOT = Path(__file__).resolve().parent
 PAGE = ROOT / "swipe" / "index.html"
+ICONS = {"/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
+         **{f"/icons/{n}.png": (f"icons/{n}.png", "image/png") for n in ("icon-192", "icon-512", "maskable-512", "apple-touch-icon")}}
 PORT = int(os.environ.get("MAILSWIPE_PORT", 8765))  # a second copy (e.g. --demo) can run on another port
 REVIEW = "Review - Uncertain"
 CATEGORIES = ["Work & Applications", "Money & Government", "Orders & Receipts",
@@ -187,6 +189,15 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Set-Cookie", f"mailswipe={KEY}; Max-Age=31536000; Path=/; SameSite=Lax; HttpOnly")
             self.send_header("Location", "/")
             self.end_headers()
+            return
+        if u.path in ICONS:  # only the app's own icon, so a home-screen shortcut can show it without the key
+            name, kind = ICONS[u.path]
+            data = (PAGE.parent / name).read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", kind)
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
             return
         if not self.allowed():
             return self.refuse()
